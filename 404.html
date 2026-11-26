@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR škola – ZŠ a MŠ Ostrov u Macochy</title>
+<!-- Libovolná krátká adresa zsostrovum.github.io/<sekce> otevře danou sekci VR školy,
+     např. /chemie → vr-skola/#chemie. Neznámou sekci VR škola ukáže jako hlavní nabídku. -->
+<script>
+  var sekce = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase().replace(/[^a-z0-9-]/g, '');
+  location.replace('https://hrazdiramichal55-rgb.github.io/vr-skola/' + (sekce ? '#' + sekce : ''));
+</script>
+<style>body{font-family:system-ui,sans-serif;background:#10151f;color:#fff;display:grid;place-items:center;height:100vh;margin:0}a{color:#ffd36b}</style>
+</head>
+<body>
+<p>Otevírám VR školu… <a href="https://hrazdiramichal55-rgb.github.io/vr-skola/">Klikni sem, pokud se nic neděje.</a></p>
+</body>
+</html>
