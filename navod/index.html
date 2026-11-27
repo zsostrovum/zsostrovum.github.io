@@ -76,7 +76,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
     </div>
     <nav aria-label="Obsah návodu">
       <a href="#zacatek">Začínáme</a><a href="#ovladani">Ovládání</a><a href="#preziti">Přežití</a><a href="#vyroba">Výroba</a>
-      <a href="#tezba">Těžba</a><a href="#zivoty">Životy a noc</a><a href="#statek">Hlad a statek</a><a href="#dilna">Dílna</a><a href="#spolu">Hrát spolu</a><a href="#ucitel">Pro učitele</a>
+      <a href="#tezba">Těžba</a><a href="#zivoty">Životy a noc</a><a href="#statek">Hlad a statek</a><a href="#informatika">Obvody a Mikrokostka</a><a href="#dilna">Dílna</a><a href="#spolu">Hrát spolu</a><a href="#ucitel">Pro učitele</a>
     </nav>
   </header>
 
@@ -106,6 +106,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
         <tr><td>pravé tlačítko</td><td>položit blok; na truhlárně, peci nebo posteli je použít; sníst jídlo, zorat motykou, zasít, nakrmit zvíře</td></tr>
         <tr><td><kbd>1</kbd>–<kbd>9</kbd>, kolečko</td><td>vybrat políčko na liště dole</td></tr>
         <tr><td><kbd>E</kbd></td><td>otevřít a zavřít batoh</td></tr>
+        <tr><td><kbd>P</kbd></td><td>program Mikrokostky, na kterou míříš</td></tr>
         <tr><td><kbd>V</kbd></td><td>vidíš sám sebe zezadu</td></tr>
         <tr><td><kbd>N</kbd></td><td>posunout čas o čtvrt dne</td></tr>
         <tr><td><kbd>M</kbd></td><td>vypnout nebo zapnout zvuk</td></tr>
@@ -247,6 +248,35 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       </div>
     </div>
     <p class="tip">V Dílně u každého zvířete vybereš, co dá po nakrmení. V Pravidlech nastavíš, jak rychle přichází hlad (0 = bez hladu).</p>
+  </section>
+
+  <section id="informatika" style="--barva:var(--nebe)">
+    <h2>Obvody a Mikrokostka (informatika)</h2>
+    <h3>Logické obvody</h3>
+    <div class="tabulka"><table>
+      <thead><tr><th>Blok</th><th>Co dělá</th></tr></thead>
+      <tbody>
+        <tr><td>Vypínač</td><td>pravým tlačítkem ho zapneš a vypneš; zapnutý dává signál všem sousedům</td></tr>
+        <tr><td>Tlačítko</td><td>po stisku dává signál 1 sekundu</td></tr>
+        <tr><td>Drát</td><td>vede signál dál; zapnutý svítí červeně</td></tr>
+        <tr><td>Lampa</td><td>svítí, když dostane signál</td></tr>
+        <tr><td>Čidlo noci</td><td>v noci dává signál</td></tr>
+        <tr><td>Hradlo A ZÁROVEŇ (&amp;)</td><td>zapne výstup, jen když jsou zapnuté <b>oba</b> vstupy</td></tr>
+        <tr><td>Hradlo NEBO (≥1)</td><td>zapne výstup, když je zapnutý <b>aspoň jeden</b> vstup</td></tr>
+        <tr><td>Hradlo BUĎ-ANEBO (=1)</td><td>zapne výstup, když je zapnutý <b>právě jeden</b> vstup</td></tr>
+        <tr><td>Hradlo NE</td><td>otočí signál: zapnuto → vypnuto, vypnuto → zapnuto</td></tr>
+      </tbody>
+    </table></div>
+    <p>Hradlo pokládej tak, aby ses díval tam, kam má jít výsledek. Šipka nahoře ukazuje výstup. Vstupy jsou vlevo a vpravo, u hradla NE vzadu.</p>
+    <p class="tip">Zkus pravdivostní tabulku: dva vypínače vedle hradla, lampa před šipkou. Přepínej vypínače a zapisuj, kdy lampa svítí.</p>
+    <h3>Mikrokostka</h3>
+    <ul>
+      <li>Programovatelná kostka s displejem 5 × 5. Když ji položíš na počítači, otevře se editor bloků. Později ho otevřeš klávesou <kbd>P</kbd>.</li>
+      <li>Program začíná žlutým blokem <b>Události</b>: při spuštění, pořád dokola, když stiskneš kostku, když vstup zapne nebo vypne, když přijde hráč.</li>
+      <li>Kostka umí ukázat obrázek, číslo i text, zahrát tón, něco říct a zapnout svůj <b>výstup</b>. Ten rozsvítí dráty a lampy kolem ní. <b>Vstup</b> je signál z obvodů kolem kostky.</li>
+      <li>V Logice najdeš <b>pokud – jinak</b>, <b>a zároveň</b>, <b>nebo</b> a <b>ne</b>. V nabídce Ukázky jsou hotové programy: srdíčko, hrací kostka, počítadlo, noční hlídač a ukazatel NE.</li>
+      <li>V brýlích se programy nedají skládat, ale běží. Kostku stiskneš bočním tlačítkem.</li>
+    </ul>
   </section>
 
   <section id="dilna" style="--barva:var(--trava)">
