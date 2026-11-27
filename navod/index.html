@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návod ke Kostkovu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Layout: jeden sloupec jako stránka z deníku průzkumníka; nadpisy pixelovým písmem, kapitoly s kostičkovým štítkem, tabulky jako recepty z truhlárny */
+:root{
+  --bg:#f6f1e4; --papir:#fffdf6; --fg:#2b2418; --muted:#6b604c; --linka:#ddd2b8;
+  --zlata:#c98a12; --zlata-svetla:#f2b544; --trava:#4f8a35; --hlina:#7e5a3c; --kamen:#8a8a90; --nebe:#5aa0d0; --srdce:#d23a48;
+  --kbd-bg:#fff; --kbd-okraj:#bfb294;
+  --display:'Silkscreen','Courier New',monospace;
+  --body:'Rubik',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141a14; --papir:#1c241c; --fg:#ecf0e4; --muted:#a8b4a0; --linka:#34402f;
+  --zlata:#f2b544; --zlata-svetla:#f2b544; --trava:#7ecf5a; --hlina:#c9976a; --kamen:#b5b5bd; --nebe:#7fbfe8; --srdce:#ff6a76;
+  --kbd-bg:#26302a; --kbd-okraj:#4a5a46; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a14; --papir:#1c241c; --fg:#ecf0e4; --muted:#a8b4a0; --linka:#34402f;
+  --zlata:#f2b544; --zlata-svetla:#f2b544; --trava:#7ecf5a; --hlina:#c9976a; --kamen:#b5b5bd; --nebe:#7fbfe8; --srdce:#ff6a76;
+  --kbd-bg:#26302a; --kbd-okraj:#4a5a46; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.obal{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{padding-top:36px;display:flex;flex-direction:column;gap:14px}
+.znacka{display:flex;gap:4px}
+.znacka i{width:18px;height:18px;display:block}
+.znacka i:nth-child(1){background:var(--trava)}.znacka i:nth-child(2){background:var(--hlina)}.znacka i:nth-child(3){background:var(--kamen)}.znacka i:nth-child(4){background:var(--zlata-svetla)}
+h1{font:700 clamp(40px,10vw,72px)/1 var(--display);margin:0;color:var(--zlata);letter-spacing:.02em;text-wrap:balance}
+.podtitul{font-size:19px;margin:0;max-width:62ch;color:var(--fg)}
+.adresa{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.adresa code{font:700 18px var(--display);background:var(--papir);border:2px solid var(--zlata);padding:8px 14px;border-radius:6px;color:var(--fg);word-break:break-all}
+.adresa button{font:600 15px var(--body);background:var(--zlata-svetla);color:#1d1306;border:2px solid var(--fg);border-radius:6px;padding:8px 14px;cursor:pointer}
+.adresa button:focus-visible,a:focus-visible{outline:3px solid var(--nebe);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{font:600 14px var(--body);color:var(--fg);text-decoration:none;background:var(--papir);border:1px solid var(--linka);border-radius:999px;padding:5px 12px}
+nav a:hover{border-color:var(--zlata)}
+section{background:var(--papir);border:1px solid var(--linka);border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+h2{font:700 24px/1.2 var(--display);margin:0;display:flex;align-items:center;gap:12px;text-wrap:balance}
+h2::before{content:"";width:16px;height:16px;flex:none;background:var(--barva,var(--zlata-svetla));box-shadow:3px 3px 0 var(--fg)}
+h3{font:700 17px var(--body);margin:6px 0 0}
+p,li{max-width:68ch}
+p{margin:0}
+ul,ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+kbd{font:700 13px var(--display);background:var(--kbd-bg);border:1px solid var(--kbd-okraj);border-bottom-width:3px;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.tabulka{overflow-x:auto;border:1px solid var(--linka);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--linka);vertical-align:top}
+th{font:600 13px var(--body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+.dva{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.dva > div{min-width:0}
+.cesta{list-style:none;padding:0;counter-reset:krok;gap:8px}
+.cesta li{counter-increment:krok;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start}
+.cesta li::before{content:counter(krok);font:700 15px var(--display);background:var(--zlata-svetla);color:#1d1306;border:2px solid var(--fg);width:34px;height:34px;display:grid;place-items:center}
+.tip{border-left:5px solid var(--nebe);background:var(--bg);padding:10px 14px;border-radius:0 6px 6px 0}
+.srdce{color:var(--srdce);letter-spacing:2px}
+.ucitel{--barva:var(--nebe)}
+footer{color:var(--muted);font-size:14px;text-align:center}
+@media (max-width:480px){section{padding:18px 16px}h2{font-size:20px}}
+@media (prefers-reduced-motion:no-preference){nav a{transition:border-color .15s}}
+</style>
+
+<div class="obal">
+  <header>
+    <div class="znacka" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>Kostkov</h1>
+    <p class="podtitul">Kostičkový svět, ve kterém těžíš, stavíš a vymýšlíš vlastní hru. Hraje se na počítači i v brýlích VR, sám nebo s kamarády ze třídy.</p>
+    <div class="adresa">
+      <code id="adresa">zsostrovum.github.io/kostkov</code>
+      <button type="button" id="kopirovat">Zkopírovat adresu</button>
+    </div>
+    <nav aria-label="Obsah návodu">
+      <a href="#zacatek">Začínáme</a><a href="#ovladani">Ovládání</a><a href="#preziti">Přežití</a><a href="#vyroba">Výroba</a>
+      <a href="#tezba">Těžba</a><a href="#zivoty">Životy a noc</a><a href="#dilna">Dílna</a><a href="#spolu">Hrát spolu</a><a href="#ucitel">Pro učitele</a>
+    </nav>
+  </header>
+
+  <section id="zacatek" style="--barva:var(--trava)">
+    <h2>Začínáme</h2>
+    <ol>
+      <li>Otevři v prohlížeči adresu <b>zsostrovum.github.io/kostkov</b>. Na brýlích Quest ji napiš do prohlížeče Meta Quest.</li>
+      <li>Uvidíš svět zmenšený na stole jako stavebnici. Vpravo je panel s batohem a tlačítky.</li>
+      <li><b>Na počítači</b> klikni na <b>Vstoupit do světa</b> a pak jednou do světa. Teď chodíš jako v počítačové hře.</li>
+      <li><b>V brýlích</b> stiskni dole <b>ENTER VR</b>. Na panelu přepni na <b>Hraju ve VR</b> a klikni na <b>Vstoupit do světa</b>.</li>
+    </ol>
+    <p>Hra má dva režimy. V <b>Přežití</b> začínáš s prázdným batohem a všechno si musíš vytěžit a vyrobit. V <b>Tvoření</b> máš všechny bloky hned a těží se jedním kliknutím. Přepínáš je v batohu nebo na panelu.</p>
+    <p class="tip">Tvůj svět se ukládá v tomhle prohlížeči. Když přijdeš příště ke stejnému počítači nebo brýlím, najdeš ho tam, jak jsi ho nechal.</p>
+  </section>
+
+  <section id="ovladani" style="--barva:var(--nebe)">
+    <h2>Ovládání</h2>
+    <h3>Na počítači, uvnitř světa</h3>
+    <div class="tabulka"><table>
+      <thead><tr><th>Klávesa</th><th>Co dělá</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>chůze dopředu, doleva, dozadu, doprava</td></tr>
+        <tr><td>myš</td><td>rozhlížení (nejdřív klikni do světa)</td></tr>
+        <tr><td><kbd>Mezerník</kbd></td><td>skok</td></tr>
+        <tr><td><kbd>Shift</kbd></td><td>běh</td></tr>
+        <tr><td>levé tlačítko</td><td>těžit: <b>podrž</b>, dokud blok nezmizí</td></tr>
+        <tr><td>pravé tlačítko</td><td>položit blok; na truhlárně, peci nebo posteli je použít</td></tr>
+        <tr><td><kbd>1</kbd>–<kbd>9</kbd>, kolečko</td><td>vybrat políčko na liště dole</td></tr>
+        <tr><td><kbd>E</kbd></td><td>otevřít a zavřít batoh</td></tr>
+        <tr><td><kbd>V</kbd></td><td>vidíš sám sebe zezadu</td></tr>
+        <tr><td><kbd>N</kbd></td><td>posunout čas o čtvrt dne</td></tr>
+        <tr><td><kbd>M</kbd></td><td>vypnout nebo zapnout zvuk</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>pustit myš (můžeš klikat na tlačítka)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="dva">
+      <div>
+        <h3>Na počítači, u stolu</h3>
+        <ul>
+          <li>Levým tlačítkem těžíš, pravým stavíš.</li>
+          <li>Táhnutím myši otáčíš pohled, kolečkem přibližuješ.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>V brýlích VR</h3>
+        <ul>
+          <li><b>Spoušť</b> (drž): těžit. <b>Boční tlačítko</b>: položit blok.</li>
+          <li><b>A / X</b>: další a předchozí blok. Panel máš u levé ruky.</li>
+          <li><b>Levá páčka</b>: chůze. <b>Pravá páčka</b> do stran: otočit se, nahoru: skok.</li>
+          <li><b>Y / B</b> nebo tlačítko Menu: zpět do nabídky VR školy.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="preziti" style="--barva:var(--hlina)">
+    <h2>Přežití krok za krokem</h2>
+    <p>Nahoře na obrazovce ti hra vždycky napíše, jaký úkol je na řadě. Celá cesta vypadá takhle:</p>
+    <ol class="cesta">
+      <li><span>Najdi strom a <b>podrž levé tlačítko</b> na kmeni. Vytěžíš dřevo.</span></li>
+      <li><span>Stiskni <kbd>E</kbd> a v batohu udělej z kmene <b>prkna</b>.</span></li>
+      <li><span>Ze 4 prken vyrob <b>truhlárnu</b>.</span></li>
+      <li><span>Vyber truhlárnu na liště a <b>polož ji</b> pravým tlačítkem.</span></li>
+      <li><span>Z prken udělej <b>klacky</b>.</span></li>
+      <li><span>Klikni pravým na truhlárnu a vyrob <b>dřevěný krumpáč</b>.</span></li>
+      <li><span>Krumpáčem vytěž <b>3 kameny</b>. Jsou pod hlínou.</span></li>
+      <li><span>Na truhlárně vyrob <b>kamenný krumpáč</b>.</span></li>
+      <li><span>Najdi v kameni <b>uhlí</b> (černé tečky) a vyrob <b>pochodně</b>.</span></li>
+      <li><span>Z 8 kamenů vyrob <b>pec</b> a polož ji.</span></li>
+      <li><span>Najdi hluboko <b>železnou rudu</b> (béžové tečky) a v peci z ní utav <b>železo</b>.</span></li>
+      <li><span>Vyrob <b>železný krumpáč</b>. Teď jsi mistr Kostkova!</span></li>
+    </ol>
+  </section>
+
+  <section id="vyroba" style="--barva:var(--zlata-svetla)">
+    <h2>Co se dá vyrobit</h2>
+    <div class="tabulka"><table>
+      <thead><tr><th>Výrobek</th><th>Z čeho</th><th>Kde</th></tr></thead>
+      <tbody>
+        <tr><td>Prkna ×4</td><td>1 kmen</td><td>v batohu</td></tr>
+        <tr><td>Klacky ×4</td><td>2 prkna</td><td>v batohu</td></tr>
+        <tr><td>Truhlárna</td><td>4 prkna</td><td>v batohu</td></tr>
+        <tr><td>Pochodně ×4</td><td>1 uhlí + 1 klacek</td><td>v batohu</td></tr>
+        <tr><td>Dřevěný krumpáč, sekera</td><td>3 prkna + 2 klacky</td><td>na truhlárně</td></tr>
+        <tr><td>Dřevěná lopata</td><td>1 prkno + 2 klacky</td><td>na truhlárně</td></tr>
+        <tr><td>Kamenný krumpáč, sekera</td><td>3 kameny + 2 klacky</td><td>na truhlárně</td></tr>
+        <tr><td>Kamenná lopata</td><td>1 kámen + 2 klacky</td><td>na truhlárně</td></tr>
+        <tr><td>Železný krumpáč, sekera</td><td>3 železa + 2 klacky</td><td>na truhlárně</td></tr>
+        <tr><td>Železná lopata</td><td>1 železo + 2 klacky</td><td>na truhlárně</td></tr>
+        <tr><td>Postel</td><td>4 prkna + 1 klacek</td><td>na truhlárně</td></tr>
+        <tr><td>Pec</td><td>8 kamenů</td><td>na truhlárně</td></tr>
+        <tr><td>Železo</td><td>1 železná ruda + 1 uhlí</td><td>v peci</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="tezba" style="--barva:var(--kamen)">
+    <h2>Těžba a nástroje</h2>
+    <p>Nástroj vybírat nemusíš. Hra sama použije ten nejlepší, který máš v batohu. Dřevěný nástroj těží 2,5× rychleji než ruka, kamenný 5× a železný 8×.</p>
+    <div class="tabulka"><table>
+      <thead><tr><th>Blok</th><th>Čím</th><th>Poznámka</th></tr></thead>
+      <tbody>
+        <tr><td>Tráva, hlína, písek</td><td>ruka, rychleji lopata</td><td>z trávy dostaneš hlínu</td></tr>
+        <tr><td>Kmen, prkna</td><td>ruka, rychleji sekera</td><td>rukou to trvá 3 sekundy</td></tr>
+        <tr><td>Listí</td><td>ruka</td><td>občas z něj padne klacek nebo sazenice</td></tr>
+        <tr><td>Kámen, cihly</td><td>jen krumpáč</td><td>rukou to nejde</td></tr>
+        <tr><td>Uhelná ruda</td><td>jen krumpáč</td><td>stačí dřevěný, padá z ní uhlí</td></tr>
+        <tr><td>Železná ruda</td><td>kamenný nebo železný krumpáč</td><td>je hluboko pod zemí</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tip">Zasaď sazenici a za chvíli z ní vyroste strom. Tak ti dřevo nikdy nedojde.</p>
+  </section>
+
+  <section id="zivoty" style="--barva:var(--srdce)">
+    <h2>Životy, den a noc</h2>
+    <div class="dva">
+      <div>
+        <h3>Srdíčka <span class="srdce" aria-hidden="true">♥♥♥</span></h3>
+        <ul>
+          <li>V Přežití máš 10 srdíček. Vidíš je nad lištou dole.</li>
+          <li>Ubírá je pád z velké výšky a dlouhý pobyt pod vodou.</li>
+          <li>Když se chvíli nezraníš, srdíčka se samy doplní.</li>
+          <li>Když dojdou, začneš znovu u své postele. Batoh ti zůstane.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Den a noc</h3>
+        <ul>
+          <li>Celý den i s nocí trvá 6 minut. Čas vidíš nahoře.</li>
+          <li>V noci je tma. Pochodně a lucerny svítí.</li>
+          <li>Postav si postel a v noci na ni klikni pravým tlačítkem. Prospíš se do rána.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="dilna" style="--barva:var(--trava)">
+    <h2>Dílna: vymysli si vlastní hru</h2>
+    <p>V Dílně si na počítači navrhneš skoro celou hru. Otevřeš ji v batohu nebo na panelu tlačítkem <b>Dílna</b>.</p>
+    <div class="tabulka"><table>
+      <thead><tr><th>Záložka</th><th>Co tam uděláš</th></tr></thead>
+      <tbody>
+        <tr><td>Bloky</td><td>nakreslíš kostku, vybereš čím se těží, kde ve světě roste (povrch, podzemí, hluboko), jaký dělá zvuk a jestli svítí</td></tr>
+        <tr><td>Kytky</td><td>nakreslíš kytku a nastavíš, jak často roste na trávě</td></tr>
+        <tr><td>Stromy</td><td>vybereš kmen, listí, tvar koruny (koule, smrk, palma, keř, kaktus) a výšku</td></tr>
+        <tr><td>Postavičky</td><td>obličej, barvy, velikost, co dělají, co říkají a jak vysoký mají hlas</td></tr>
+        <tr><td>Zvířata</td><td>totéž pro zvířátka na čtyřech nohách; můžou i létat nebo utíkat</td></tr>
+        <tr><td>Moje postava</td><td>tvůj vlastní vzhled a velikost</td></tr>
+        <tr><td>Pravidla</td><td>gravitace, výška skoku, rychlost chůze a těžby, počet srdíček, délka dne</td></tr>
+      </tbody>
+    </table></div>
+    <p>Pak klikni na <b>Hrát s mými návrhy</b>. Nové stromy, kytky a rudy se objeví ve světě, když klikneš na <b>Vyzkoušet v novém světě</b>. Návrhy si můžeš stáhnout do souboru a nahrát na jiném počítači.</p>
+    <p class="tip">Zkus Měsíc: v Pravidlech nastav gravitaci 3 a skok 4.</p>
+  </section>
+
+  <section id="spolu" style="--barva:var(--nebe)">
+    <h2>Hrát spolu</h2>
+    <ol>
+      <li>Klikni vpravo dole na <b>Hrát spolu</b> a přihlas se svým <b>školním účtem Google</b>.</li>
+      <li>Jeden z vás klikne na <b>Založit společný svět</b> a dostane kód z pěti znaků, třeba <b>K7MPX</b>.</li>
+      <li>Ostatní zadají kód a kliknou na <b>Připojit se</b>.</li>
+    </ol>
+    <ul>
+      <li>Všichni vidí, co ostatní staví, a vidí se navzájem i se jmény.</li>
+      <li>Batoh má každý svůj. Dílnu ve společném světě mění jen ten, kdo ho založil.</li>
+      <li>Tlačítkem <b>Odejít do mého světa</b> se vrátíš ke svému světu. Nic se ti nesmaže.</li>
+      <li>V brýlích se připoj ještě před ENTER VR, kód se dá napsat jen v obyčejném okně prohlížeče.</li>
+    </ul>
+  </section>
+
+  <section id="ucitel" class="ucitel">
+    <h2>Pro učitele</h2>
+    <ul>
+      <li><b>Adresa:</b> zsostrovum.github.io/kostkov. Další sekce VR školy fungují stejně, třeba zsostrovum.github.io/chemie.</li>
+      <li><b>Přihlášení:</b> Hrát spolu pustí jen školní účty @zsostrovum.cz. Při prvním přihlášení Google zobrazí souhlas s aplikací kostkov-skola.firebaseapp.com.</li>
+      <li><b>Osobní údaje:</b> do hry se ukládá jen křestní jméno a první písmeno příjmení. E-mail se nikam neukládá a ostatní ho neuvidí.</li>
+      <li><b>Hodina se třídou:</b> učitel založí společný svět s připravenou Dílnou (vlastní bloky, pravidla) a kód napíše na tabuli.</li>
+      <li><b>Návrhy dětí:</b> každý počítač si je pamatuje zvlášť. Mezi počítači se přenášejí tlačítkem Stáhnout soubor a Nahrát soubor v Dílně.</li>
+      <li><b>Bezpečnost v brýlích:</b> doporučují se bloky 20–30 minut a otáčení po skocích, které Kostkov používá.</li>
+    </ul>
+  </section>
+
+  <footer>Kostkov · VR škola · ZŠ a MŠ Ostrov u Macochy</footer>
+</div>
+
+<script>
+document.getElementById('kopirovat').addEventListener('click', async (e) => {
+  const b = e.currentTarget, text = 'https://zsostrovum.github.io/kostkov';
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Zkopírováno'; }
+  catch (err) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById('adresa'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    b.textContent = 'Označeno, zkopíruj Ctrl+C';
+  }
+  setTimeout(() => { b.textContent = 'Zkopírovat adresu'; }, 2500);
+});
+</script>
+
+</html>
