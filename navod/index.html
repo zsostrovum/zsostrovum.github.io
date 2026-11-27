@@ -107,6 +107,8 @@ footer{color:var(--muted);font-size:14px;text-align:center}
         <tr><td><kbd>1</kbd>–<kbd>9</kbd>, kolečko</td><td>vybrat políčko na liště dole</td></tr>
         <tr><td><kbd>E</kbd></td><td>otevřít a zavřít batoh</td></tr>
         <tr><td><kbd>P</kbd></td><td>program Mikrokostky, na kterou míříš</td></tr>
+        <tr><td><kbd>Q</kbd> (drž)</td><td>mluvit do mikrofonu ve společném světě (když to učitel povolí)</td></tr>
+        <tr><td><kbd>T</kbd></td><td>rychlé zprávy (Ahoj!, Pojď sem!, Pomoc!…); vybereš číslem nebo kliknutím</td></tr>
         <tr><td><kbd>V</kbd></td><td>vidíš sám sebe zezadu</td></tr>
         <tr><td><kbd>N</kbd></td><td>posunout čas o čtvrt dne</td></tr>
         <tr><td><kbd>M</kbd></td><td>vypnout nebo zapnout zvuk</td></tr>
@@ -128,6 +130,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
           <li><b>A / X</b>: další a předchozí blok. Panel máš u levé ruky.</li>
           <li><b>Levá páčka</b>: chůze. <b>Pravá páčka</b> do stran: otočit se, nahoru: skok.</li>
           <li><b>Y / B</b> nebo tlačítko Menu: zpět do nabídky VR školy.</li>
+          <li><b>Stisknutá páčka</b> (drž): mluvit do mikrofonu ve společném světě.</li>
         </ul>
       </div>
     </div>
@@ -209,7 +212,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
         <h3>Srdíčka <span class="srdce" aria-hidden="true">♥♥♥</span></h3>
         <ul>
           <li>V Přežití máš 10 srdíček. Vidíš je nad lištou dole.</li>
-          <li>Ubírá je pád z velké výšky a dlouhý pobyt pod vodou.</li>
+          <li>Ubírá je pád z velké výšky, dlouhý pobyt pod vodou, hlad a kousnutí medvěda nebo žraloka.</li>
           <li>Když se chvíli nezraníš a nemáš hlad, srdíčka se samy doplní.</li>
           <li>Když dojdou, začneš znovu u své postele. Batoh ti zůstane.</li>
         </ul>
@@ -232,7 +235,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
         <h3>Hlad 🍞</h3>
         <ul>
           <li>Vedle srdíček máš 10 chlebíčků. Pomalu ubývají, při chůzi rychleji.</li>
-          <li>Když dojdou, ubírá ti hlad srdíčka. Hladový se taky neuzdravíš.</li>
+          <li>Když dojdou, ubírá ti hlad pomalu srdíčka (jedno za 10 sekund). Hladový se taky neuzdravíš.</li>
           <li>Jídlo vyber na liště a použij ho jako při pokládání bloku.</li>
           <li>Nejvíc zasytí buchta, pak chléb, smažené vejce, mléko a jablko.</li>
         </ul>
@@ -247,6 +250,13 @@ footer{color:var(--muted);font-size:14px;text-align:center}
         </ul>
       </div>
     </div>
+    <h3>Divoká zvířata</h3>
+    <ul>
+      <li><b>Medvěd</b> žije v lese. Když se přiblížíš, zabručí a honí tě. Kousnutí ubere srdíčko.</li>
+      <li><b>Žralok</b> plave ve vodě a útočí, jen když jsi taky ve vodě.</li>
+      <li>Zachráníš se útěkem (jsi rychlejší) nebo ranou: namiř na zvíře a klikni levým tlačítkem (v brýlích spoušť). Pak chvíli utíká ono.</li>
+      <li>V Tvoření nikdo neútočí. V Dílně můžeš vymyslet vlastní dravce (Co dělá: Útočí na hráče / Plave ve vodě).</li>
+    </ul>
     <p class="tip">V Dílně u každého zvířete vybereš, co dá po nakrmení. V Pravidlech nastavíš, jak rychle přichází hlad (0 = bez hladu).</p>
   </section>
 
@@ -309,6 +319,8 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <li>Všichni vidí, co ostatní staví, a vidí se navzájem i se jmény.</li>
       <li>Batoh má každý svůj. Dílnu ve společném světě mění jen učitel, který ho založil.</li>
       <li>Učitel může zamknout stavění nebo vás všechny svolat k sobě. Poslouchej učitele.</li>
+      <li><b>Rychlé zprávy:</b> klávesa <kbd>T</kbd> a vybereš větu. Objeví se v bublině nad tvou postavou.</li>
+      <li><b>Mikrofon:</b> když ho učitel povolí, drž <kbd>Q</kbd> (v brýlích stisknutou páčku) a mluv. Slyší tě hráči do 14 bloků. Nejlepší jsou sluchátka. Ve stejné třídě mikrofon nepoužívej, ozývala by se ozvěna.</li>
       <li>Tlačítkem <b>Odejít do mého světa</b> se vrátíš ke svému světu. Nic se ti nesmaže.</li>
       <li>V brýlích se připoj ještě před ENTER VR, kód se dá napsat jen v obyčejném okně prohlížeče.</li>
     </ul>
@@ -324,7 +336,9 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <li><b>Hodina se třídou:</b> učitel založí svět v konzoli nebo ve hře (Hrát spolu → Založit společný svět) s připravenou Dílnou a kód napíše na tabuli.</li>
       <li><b>Správa světa:</b> ve hře (Hrát spolu) i v konzoli může učitel zamknout stavění, svolat žáky k sobě, přepnout den a noc, hráče vyhodit nebo zablokovat, svět zavřít nebo smazat.</li>
       <li><b>Přehled:</b> konzole ukazuje, kdo se kdy připojil a jak dlouho hrál, souhrnně za každého žáka.</li>
-      <li><b>Mapa:</b> svět má 128 × 128 bloků.</li>
+      <li><b>Mapa:</b> svět má 256 × 256 bloků, místa je dost pro celou třídu. Načítá se postupně kolem hráče, v brýlích se vykresluje jen okolí.</li>
+      <li><b>Mikrofony:</b> ve výchozím stavu jsou vypnuté. Učitel je povolí ve hře (Hrát spolu) nebo v konzoli. Může jednotlivé žáky ztlumit a ve hře mluvit ke všem jako rozhlas. Hlas se nikam neukládá. O mikrofonech doporučujeme informovat rodiče.</li>
+      <li><b>Kde kdo je:</b> konzole ukazuje živou mapu s hráči. Ve hře má učitel u každého žáka tlačítko Jít za ním.</li>
       <li><b>Návrhy dětí:</b> každý počítač si je pamatuje zvlášť. Mezi počítači se přenášejí tlačítkem Stáhnout soubor a Nahrát soubor v Dílně.</li>
       <li><b>Bezpečnost v brýlích:</b> doporučují se bloky 20–30 minut a otáčení po skocích, které Kostkov používá.</li>
     </ul>
