@@ -75,7 +75,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <button type="button" id="kopirovat">Zkopírovat adresu</button>
     </div>
     <nav aria-label="Obsah návodu">
-      <a href="#zacatek">Začínáme</a><a href="#ovladani">Ovládání</a><a href="#preziti">Doba ledová a věky</a><a href="#pocasi">Počasí a led</a><a href="#vyroba">Výroba</a>
+      <a href="#zacatek">Začínáme</a><a href="#ovladani">Ovládání</a><a href="#preziti">Doba ledová a věky</a><a href="#pocasi">Počasí a led</a><a href="#prezit">Jídlo, voda, zvířata</a><a href="#vynalezy">Vynálezy a společnost</a><a href="#vyroba">Výroba</a>
       <a href="#tezba">Těžba</a><a href="#zivoty">Životy a noc</a><a href="#statek">Hlad a statek</a><a href="#informatika">Obvody a Mikrokostka</a><a href="#spolu">Hrát spolu</a><a href="#ucitel">Pro učitele</a>
     </nav>
   </header>
@@ -178,7 +178,35 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <li>V mrazu (pod −5 °C) <b>voda zamrzá</b>, nejdřív u břehu. Po ledu se chodí a klouže. U ohně led a sníh tají. Led vysekáš krumpáčem a pod ním je voda.</li>
       <li>Po konci doby ledové se oteplí: sníh a led pomalu roztají a sněží už jen občas.</li>
       <li><b>Sáně:</b> polož je na zem, pravým tlačítkem na ně nalož věci (9 hromádek) a klávesou <kbd>G</kbd> je připřáhni. Po sněhu a ledu jedou lehce, po trávě tě zpomalí. Když utečeš moc daleko, lano se vysmekne. Ve společném světě je vidí všichni a vozit je může kdokoli z týmu.</li>
-      <li><b>Učitel</b> může ve společném světě počasí nastavit: Hrát spolu → Počasí: samo / Jasno / Sněžení / Vánice.</li>
+      <li><b>Učitel</b> může ve společném světě nastavit počasí a roční období (Hrát spolu → Počasí, Období).</li>
+    </ul>
+  </section>
+
+  <section id="prezit" style="--barva:var(--trava)">
+    <h2>Jídlo, voda a zvířata</h2>
+    <ul>
+      <li><b>Roční období:</b> jaro, léto, podzim a zima se střídají po 10 minutách (rok ≈ jedna hodina). V létě je tepleji a obilí roste rychle, v zimě neroste a ovoce nezraje. Na podzim zežloutne listí – chystej zásoby! Učitel může období nastavit.</li>
+      <li><b>Jídlo se kazí:</b> syrové maso a ryby v teple rychle zkazí, pečené pomaleji. Zmrzlé vydrží. Ulož je do sklepa (truhla 4 bloky pod zemí) nebo je na ohništi <b>vyuď</b> (2 kusy + poleno) – uzené se nekazí. Zkažené jídlo udělá zle, ale hodí se jako návnada na ryby.</li>
+      <li><b>Žízeň 💧:</b> s prázdnou rukou klikni pravým na vodu. Voda z jezera může bolet břicho, voda z podzemní řeky je čistá. Sníh trochu pomůže, ale ochladí. Nejlepší je převařená voda v <b>hrnci</b> (hrnčířství v mladší době kamenné).</li>
+      <li><b>Rybaření:</b> udice (2 klacky + kost), klikni pravým na vodu nebo do díry vysekané v ledu. Když splávek klesne, rychle klikni znovu.</li>
+      <li><b>Pes:</b> vlka 3× nakrm masem (nebo kostí). Po objevu „Pes“ je tvůj: chodí s tebou, štěká na medvědy a ti se ho bojí.</li>
+      <li><b>Stopy ve sněhu:</b> zvířata nechávají stopy. Zamiř na stopu a dozvíš se, čí je a jak je stará.</li>
+      <li><b>Propast Macocha:</b> ve světě je hluboká propast. Na dně teče podzemní řeka do jeskyně s krápníky. Vezmi pochodně! V jeskyních můžeš malovat <b>jeskynní malby</b> (uhlí + hlína).</li>
+      <li><b>Vor a člun:</b> polož je na vodu, klikni na ně a pluj (WASD). Mezerník = vystoupit, G = vytáhnout do batohu.</li>
+    </ul>
+  </section>
+
+  <section id="vynalezy" style="--barva:var(--kamen)">
+    <h2>Vynálezy a společnost</h2>
+    <ul>
+      <li><b>Řemesla:</b> v mladší době kamenné si vyber řemeslo (Esc → Řemeslo): lovec, kovář, zemědělec, stavitel nebo kuchař. Každý umí něco líp – domluvte se v týmu.</li>
+      <li><b>Kolo a vůz:</b> vůz má 18 míst a jede po zemi (připřáhneš ho klávesou G).</li>
+      <li><b>Kovárna:</b> kovové nástroje se kovou na <b>kovadlině</b>. Kov rozžhav ve výhni a tluč do něj, když je žlutý až oranžový. Červený je moc studený, bílý moc horký.</li>
+      <li><b>Obchod:</b> na <b>tržišti</b> nabídni, co máš navíc, a řekni, co chceš. Z bronzu se razí mince.</li>
+      <li><b>Písmo:</b> cedule s nápisem (označ tábor, sklad, nebezpečí). V Knize vědomostí (B) je <b>kronika kmene</b> – co se kdy stalo.</li>
+      <li><b>Vodní kolo:</b> postav ho k vodě. Vodní pila nařeže z kmene 8 prken a kolo dává proud do drátů.</li>
+      <li><b>Doba páry:</b> koleje a parní lokomotiva (pálí uhlí). <b>Doba motorů:</b> motor, karoserie a kola se kovou na kovadlině, z nich se složí <b>auto</b>. Jezdí na líh z obilí.</li>
+      <li><b>Měření stavby:</b> stoupni si dovnitř domu a dej Esc → Změřit stavbu. Hra spočítá rozměry, plochu a obvod.</li>
     </ul>
   </section>
 
@@ -364,7 +392,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <li><b>Osobní údaje:</b> u žáků se ukládá jen křestní jméno, první písmeno příjmení a časy připojení. E-mail žáka se nikam neukládá a ostatní ho neuvidí.</li>
       <li><b>Kdo je učitel:</b> učitele přidává správce (hrazdira@zsostrovum.cz) v konzoli <b>zsostrovum.github.io/konzole</b>. Jen učitel smí zakládat společné světy. Žáci můžou dál hrát sami ve svém světě.</li>
       <li><b>Soutěž týmů:</b> ve společném světě zapne učitel soutěž týmů. Týmy soutěží, kdo dojde dál a přežije víc dní. Žáci si vyberou tým (nejvýš 5). Co objeví jeden, umí celý tým. Žebříček je v okně Hrát spolu i v konzoli. Otázky k objevům může učitel upravit v konzoli.</li>
-      <li><b>Hodina se třídou:</b> učitel založí svět v konzoli nebo ve hře (Hrát spolu → Založit společný svět) a kód napíše na tabuli. Dílna už ve hře není – obsah je pevně daný.</li><li><b>Požáry:</b> učitel je může ve společném světě vypnout (Hrát spolu → Zakázat požáry).</li>
+      <li><b>Hodina se třídou:</b> učitel založí svět v konzoli nebo ve hře (Hrát spolu → Založit společný svět) a kód napíše na tabuli. Dílna už ve hře není – obsah je pevně daný.</li><li><b>Úkoly pro žáky:</b> Hrát spolu (nebo konzole) → Úkol: stavba podle rozměrů (žáci ji změří zevnitř), sběr do skladu kmene nebo vlastní text. Splněný úkol dá týmu 2 body.</li><li><b>Vědomostní souboj:</b> jedno tlačítko pošle všem stejnou otázku. Nejrychlejší správný tým dostane 3 body, další správné 1. Body jsou v žebříčku.</li><li><b>Požáry:</b> učitel je může ve společném světě vypnout (Hrát spolu → Zakázat požáry).</li>
       <li><b>Správa světa:</b> ve hře (Hrát spolu) i v konzoli může učitel zamknout stavění, svolat žáky k sobě, přepnout den a noc, hráče vyhodit nebo zablokovat, svět zavřít nebo smazat.</li>
       <li><b>Přehled:</b> konzole ukazuje, kdo se kdy připojil a jak dlouho hrál, souhrnně za každého žáka.</li>
       <li><b>Mapa:</b> svět má 256 × 256 bloků, místa je dost pro celou třídu. Načítá se postupně kolem hráče, v brýlích se vykresluje jen okolí.</li>
