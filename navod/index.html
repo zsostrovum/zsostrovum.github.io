@@ -75,7 +75,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <button type="button" id="kopirovat">Zkopírovat adresu</button>
     </div>
     <nav aria-label="Obsah návodu">
-      <a href="#zacatek">Začínáme</a><a href="#ovladani">Ovládání</a><a href="#preziti">Doba ledová a věky</a><a href="#pocasi">Počasí a led</a><a href="#prezit">Jídlo, voda, zvířata</a><a href="#vynalezy">Vynálezy a společnost</a><a href="#vyroba">Výroba</a>
+      <a href="#zacatek">Začínáme</a><a href="#ovladani">Ovládání</a><a href="#preziti">Doba ledová a věky</a><a href="#pocasi">Počasí a led</a><a href="#prezit">Jídlo, voda, zvířata</a><a href="#vynalezy">Vynálezy a společnost</a><a href="#fyzika">Fyzika</a><a href="#vyroba">Výroba</a>
       <a href="#tezba">Těžba</a><a href="#zivoty">Životy a noc</a><a href="#statek">Hlad a statek</a><a href="#informatika">Obvody a Mikrokostka</a><a href="#spolu">Hrát spolu</a><a href="#ucitel">Pro učitele</a>
     </nav>
   </header>
@@ -105,7 +105,9 @@ footer{color:var(--muted);font-size:14px;text-align:center}
         <tr><td>levé tlačítko</td><td>těžit: <b>podrž</b>, dokud blok nezmizí</td></tr>
         <tr><td>pravé tlačítko</td><td>položit blok; na truhlárně, peci nebo posteli je použít; sníst jídlo, zorat motykou, zasít, nakrmit zvíře</td></tr>
         <tr><td><kbd>1</kbd>–<kbd>6</kbd>, kolečko</td><td>vybrat místo v ruce (lišta dole)</td></tr>
-        <tr><td><kbd>E</kbd></td><td>otevřít a zavřít batoh</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>otevřít a zavřít batoh</td></tr>
+        <tr><td><kbd>E</kbd></td><td>holé ruce ↔ předmět v ruce (holýma rukama se napiješ z potoka)</td></tr>
+        <tr><td><kbd>Z</kbd></td><td>zavolat – ozvěna ukáže vzdálenost stěny</td></tr>
         <tr><td><kbd>U</kbd></td><td>úkoly kmene: co je splněné, co ne, a kdo si co vzal</td></tr>
         <tr><td><kbd>G</kbd></td><td>připřáhnout nebo odpřáhnout sáně (stojí-li do 3 bloků)</td></tr>
         <tr><td><kbd>P</kbd></td><td>program Mikrokostky, na kterou míříš</td></tr>
@@ -216,6 +218,30 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <li><b>Vodní kolo:</b> postav ho k vodě. Vodní pila nařeže z kmene 8 prken a kolo dává proud do drátů.</li>
       <li><b>Doba páry:</b> koleje a parní lokomotiva (pálí uhlí). <b>Doba motorů:</b> motor, karoserie a kola se kovou na kovadlině, z nich se složí <b>auto</b>. Jezdí na líh z obilí.</li>
       <li><b>Měření stavby:</b> stoupni si dovnitř domu a dej Esc → Změřit stavbu. Hra spočítá rozměry, plochu a obvod.</li>
+    </ul>
+  </section>
+
+  <section id="fyzika" style="--barva:var(--kamen)">
+    <h2>Fyzika ve hře</h2>
+    <ul>
+      <li><b>Statika:</b> postavený blok bez podpory spadne. Převis unese kámen 6 bloků, prkna 4, hlína 1, písek se sype hned. Stav sloupy!</li>
+      <li><b>Tekoucí voda a přehrada:</b> prokopeš břeh a voda vteče dovnitř, teče dolů a do stran (asi 5 bloků). Hrází ji zastavíš. Proud pomalu vymílá hlínu a písek – koryto se prohlubuje (eroze).</li>
+      <li><b>Vítr</b> má směr (kompas ho ukáže): odnáší kouř a sníh, po větru se rychleji šíří požár a na kopcích obrušuje hrany měkkých bloků.</li>
+      <li><b>Váha:</b> uneseš asi 120 kg. Těžký náklad (kmeny, kameny, rudy) tě zpomalí – vez ho na saních nebo voze.</li>
+      <li><b>Páka</b> odvalí balvan, <b>kladka</b> tě vytáhne nahoru i s nákladem, po <b>rampě z půlbloků</b> se sáně táhnou snáz než do schodu.</li>
+      <li><b>Teplo:</b> rozžhavený kov se kove jen <b>kleštěmi</b> s dřevěnými rukojeťmi. Polena v hranici <b>schnou</b> (suché hoří déle). V dešti <b>promokneš</b> a mokré oblečení hřeje méně – usuš se u ohně.</li>
+      <li><b>Pod vodou</b> vydržíš asi 15 s, hluboko méně (tlak).</li>
+      <li><b>Teploměr</b> v ruce ukáže teplotu vzduchu, vody, ohně i pece. <b>Kompas</b> v batohu ukazuje sever a směr větru.</li>
+      <li><b>Slunce</b> je v zimě nízko, v létě vysoko. <b>Sluneční hodiny</b> ukážou čas podle stínu.</li>
+      <li><b>Ozvěna:</b> klávesa <kbd>Z</kbd> – zavoláš a podle zpoždění ozvěny se dozvíš, jak daleko je stěna. U bouřky hra spočítá vzdálenost blesku (3 s ≈ 1 km).</li>
+      <li><b>Ovocný článek</b> (měď + železo + jablko) dává do drátů proud.</li>
+      <li><b>Hory a prameny:</b> svět je větší (384 × 384) a má vysoké skalnaté hory se sněhem. Vysoko vyvěrají <b>prameny</b> a potok steče až do údolí.</li>
+      <li><b>Tání:</b> v teple a na slunci sníh taje a voda stéká z hor – v prohlubni vznikne jezírko, může zatopit i údolí.</li>
+      <li><b>Vsakování:</b> stojatá voda se vsákne do písku rychle, do hlíny pomalu, skálou neprojde. V horku se odpařuje.</li>
+      <li><b>Eroze půdy:</b> déšť splachuje holou hlínu ze svahu. Tráva půdu drží kořeny.</li>
+      <li><b>Lopata:</b> pravým klikem shora skopneš půl bloku hlíny – uděláš svah, cestu nebo příkop.</li>
+      <li><b>Tenký led:</b> čerstvě zamrzlá voda má tenký led. Když na něm stojíš, praská a propadneš se. Pak se musíš rychle usušit u ohně, jinak zmrzneš. Ve velkém mrazu led zesílí.</li>
+      <li><b>Sáně</b> se na ledu a sněhu samy rozjedou ze svahu (hybnost). <b>Větrný mlýn</b> se točí ve větru a dává proud. Vítr v zádech zrychlí loďku. Na horách vře voda dřív než při 100 °C.</li>
     </ul>
   </section>
 
