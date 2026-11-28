@@ -75,7 +75,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <button type="button" id="kopirovat">Zkopírovat adresu</button>
     </div>
     <nav aria-label="Obsah návodu">
-      <a href="#zacatek">Začínáme</a><a href="#ovladani">Ovládání</a><a href="#preziti">Doba ledová a věky</a><a href="#vyroba">Výroba</a>
+      <a href="#zacatek">Začínáme</a><a href="#ovladani">Ovládání</a><a href="#preziti">Doba ledová a věky</a><a href="#pocasi">Počasí a led</a><a href="#vyroba">Výroba</a>
       <a href="#tezba">Těžba</a><a href="#zivoty">Životy a noc</a><a href="#statek">Hlad a statek</a><a href="#informatika">Obvody a Mikrokostka</a><a href="#spolu">Hrát spolu</a><a href="#ucitel">Pro učitele</a>
     </nav>
   </header>
@@ -106,6 +106,7 @@ footer{color:var(--muted);font-size:14px;text-align:center}
         <tr><td>pravé tlačítko</td><td>položit blok; na truhlárně, peci nebo posteli je použít; sníst jídlo, zorat motykou, zasít, nakrmit zvíře</td></tr>
         <tr><td><kbd>1</kbd>–<kbd>6</kbd>, kolečko</td><td>vybrat místo v ruce (lišta dole)</td></tr>
         <tr><td><kbd>E</kbd></td><td>otevřít a zavřít batoh</td></tr>
+        <tr><td><kbd>G</kbd></td><td>připřáhnout nebo odpřáhnout sáně (stojí-li do 3 bloků)</td></tr>
         <tr><td><kbd>P</kbd></td><td>program Mikrokostky, na kterou míříš</td></tr>
         <tr><td><kbd>Q</kbd> (drž)</td><td>mluvit do mikrofonu ve společném světě (když to učitel povolí)</td></tr>
         <tr><td><kbd>H</kbd></td><td>zapnout nebo vypnout hudbu</td></tr>
@@ -149,6 +150,8 @@ footer{color:var(--muted);font-size:14px;text-align:center}
       <li><span><b>Přístřešek:</b> postav kolem ohně stěny a střechu, nebo se schovej do jeskyně (tam je stálých 8 °C).</span></li>
       <li><span><b>Lov:</b> vyrob oštěp (2 klacky + pazourek) a ulov soba, zajíce nebo mamuta. Zbude maso, kožešina a kosti. Maso upeč na hořícím ohništi.</span></li>
       <li><span><b>Oblečení:</b> z kosti udělej kostěnou jehlu a ušij kožešinový oděv (4 kožešiny, +8 °C), čepici (1 kožešina, +4 °C) a boty (2 kožešiny, +4 °C). V batohu (E) je přetáhni na místa <b>Na sobě</b>, nebo je vezmi do ruky a klikni pravým. Hřejí, jen když je máš na sobě. Kožený vak (3 kožešiny) na zádech zvětší batoh na 12 míst.</span></li>
+      <li><span><b>Dřevo:</b> z kmene uděláš sekerou <b>štípací špalek</b>. Na něm naštípeš <b>polena</b> na oheň (kmen → 4 polena) a s klíny z pazourku <b>štípaná prkna</b> (kmen → 2). Polena skládej do <b>hranice dřeva</b>: když stojí do 4 bloků od ohniště, klikni na ohniště s prázdnou rukou a přiloží se samo. Pilu vyrobíš až z kovu: bronzová pila na kozlíku dá z kmene 4 prkna, ocelová 6.</span></li>
+      <li><span><b>Život v zimě:</b> z kostí a kožešiny vyrob <b>kostěné brusle</b> (na ledu jsi 2× rychlejší, ale klouže to) a <b>sáně</b> na vožení dřeva a zásob.</span></li>
       <li><span>Postav <b>truhlu</b> na zásoby a <b>sklad kmene</b>. Každé ráno kmen sní 1 jídlo a spálí 2 dřeva na každého člena.</span></li>
       <li><span>Semínka z trávy přinesou <b>konec doby ledové a zemědělství</b>. Oteplí se. Pak objevíš <b>chov zvířat</b> a ochočíš ovce, slepice a krávy.</span></li>
       <li><span>Dál pokračuje cesta: <b>měď a bronz</b> (tavicí pec), <b>železo a ocel</b> (vysoká pec) a <b>elektřina</b> (obvody a Mikrokostka).</span></li>
@@ -167,37 +170,64 @@ footer{color:var(--muted);font-size:14px;text-align:center}
     <p>Máš <b>6 míst v ruce</b> (lišta dole, klávesy 1–6) a <b>6 míst v batohu</b> (s koženým vakem 12). Na jedno místo se vejde 16 kusů (jídla 8, nástroj zabere celé místo). V batohu (E) věci <b>přetahuješ myší</b> mezi rukou a batohem a nepotřebné vyhodíš přetažením do koše nebo ven z okna. Co se nevejde, zůstane ležet na zemi. Truhla pojme 27 míst – klikni na ni pravým tlačítkem a přesouvej věci.</p>
   </section>
 
+  <section id="pocasi" style="--barva:var(--nebe)">
+    <h2>Počasí, led a sníh ❄</h2>
+    <ul>
+      <li>Počasí se střídá: <b>jasno</b>, <b>sněžení</b> (venku o 2 °C chladněji) a <b>vánice</b> (hustý sníh, mlha, vítr a o 8 °C chladněji). Asi půl minuty před vánicí přijde varování – schovej se do přístřešku k ohni.</li>
+      <li>Při sněžení na zemi přibývá sníh. Ve vánici vítr <b>sfoukne oheň pod širým nebem</b>. Ohniště pod střechou vydrží.</li>
+      <li>V mrazu (pod −5 °C) <b>voda zamrzá</b>, nejdřív u břehu. Po ledu se chodí a klouže. U ohně led a sníh tají. Led vysekáš krumpáčem a pod ním je voda.</li>
+      <li>Po konci doby ledové se oteplí: sníh a led pomalu roztají a sněží už jen občas.</li>
+      <li><b>Sáně:</b> polož je na zem, pravým tlačítkem na ně nalož věci (9 hromádek) a klávesou <kbd>G</kbd> je připřáhni. Po sněhu a ledu jedou lehce, po trávě tě zpomalí. Když utečeš moc daleko, lano se vysmekne. Ve společném světě je vidí všichni a vozit je může kdokoli z týmu.</li>
+      <li><b>Učitel</b> může ve společném světě počasí nastavit: Hrát spolu → Počasí: samo / Jasno / Sněžení / Vánice.</li>
+    </ul>
+  </section>
+
   <section id="vyroba" style="--barva:var(--zlata-svetla)">
-    <h2>Co se dá vyrobit</h2>
+    <h2>Výroba skládáním</h2>
+    <p>Věci se nevyrábějí jedním kliknutím. Musíš je <b>složit</b>:</p>
+    <ul>
+      <li><b>Výkres:</b> uvidíš obrys věci rozdělený na barevné díly (třeba <i>ostří sekery</i> a <i>topůrko</i>). Na každý díl přetáhni správnou surovinu, nebo klikni na surovinu a pak na díl. Když dáš špatnou, hra ti napoví, proč to nejde.</li>
+      <li><b>Postup:</b> u ohně, pece, špalku a pily seřadíš kroky ve správném pořadí (třeba u bronzu: roztavit měď → přidat cín → promíchat → vylít do formy).</li>
+      <li><b>Nástroj:</b> některé věci potřebují nástroj, který se nespotřebuje (sekeru na štípání, jehlu na šití, pilu na řezání). Přetáhni ho na jeho místo.</li>
+      <li><b>Otázka:</b> když věc vyrábíš úplně poprvé, odpovíš na otázku z fyziky, matematiky, chemie nebo přírodopisu. Když se spleteš, přečti si vysvětlení a zkus to znovu.</li>
+      <li>Kdo věc složí <b>3×</b>, umí ji. Pak ji vyrobí rychle bez skládání (chvíli to trvá).</li>
+    </ul>
+    <h3>Co se dá vyrobit</h3>
     <div class="tabulka"><table>
       <thead><tr><th>Výrobek</th><th>Z čeho</th><th>Kde</th></tr></thead>
       <tbody>
-        <tr><td>Prkna ×4</td><td>1 kmen</td><td>v batohu</td></tr>
-        <tr><td>Klacky ×4</td><td>2 prkna</td><td>v batohu</td></tr>
+        <tr><td>Kamenný krumpáč, sekera, motyka</td><td>1 pazourek + 2 klacky</td><td>v batohu</td></tr>
+        <tr><td>Kamenná lopata</td><td>1 pazourek + 1 klacek</td><td>v batohu</td></tr>
+        <tr><td>Oštěp</td><td>2 klacky + 1 pazourek</td><td>v batohu</td></tr>
+        <tr><td>Ohniště / křesadlo</td><td>4 klacky + pazourek / 2 pazourky</td><td>v batohu</td></tr>
+        <tr><td>Štípací špalek</td><td>1 kmen (+ sekera)</td><td>v batohu</td></tr>
+        <tr><td>Polena ×4</td><td>1 kmen (+ sekera)</td><td>na špalku</td></tr>
+        <tr><td>Štípaná prkna ×2</td><td>1 kmen (+ sekera a pazourkové klíny)</td><td>na špalku</td></tr>
+        <tr><td>Třísky a klacky ×3</td><td>1 poleno (+ sekera)</td><td>na špalku</td></tr>
+        <tr><td>Hranice dřeva</td><td>4 polena + 2 klacky</td><td>v batohu</td></tr>
         <tr><td>Truhlárna</td><td>4 prkna</td><td>v batohu</td></tr>
-        <tr><td>Pochodně ×4</td><td>1 uhlí + 1 klacek</td><td>v batohu</td></tr>
-        <tr><td>Dřevěný krumpáč, sekera</td><td>3 prkna + 2 klacky</td><td>na truhlárně</td></tr>
-        <tr><td>Dřevěná lopata</td><td>1 prkno + 2 klacky</td><td>na truhlárně</td></tr>
-        <tr><td>Kamenný krumpáč, sekera</td><td>3 kameny + 2 klacky</td><td>na truhlárně</td></tr>
-        <tr><td>Kamenná lopata</td><td>1 kámen + 2 klacky</td><td>na truhlárně</td></tr>
-        <tr><td>Železný krumpáč, sekera</td><td>3 železa + 2 klacky</td><td>na truhlárně</td></tr>
-        <tr><td>Železná lopata</td><td>1 železo + 2 klacky</td><td>na truhlárně</td></tr>
+        <tr><td>Kostěná jehla</td><td>1 kost</td><td>v batohu</td></tr>
+        <tr><td>Oděv / čepice / boty / vak</td><td>4 / 1 / 2 / 3 kožešiny (+ jehla)</td><td>v batohu</td></tr>
+        <tr><td>Kostěné brusle</td><td>2 kosti + 1 kožešina</td><td>v batohu</td></tr>
+        <tr><td>Sáně</td><td>4 prkna + 2 kosti + 1 kožešina</td><td>na truhlárně</td></tr>
+        <tr><td>Truhla / sklad kmene</td><td>8 prken / 8 prken + 2 kožešiny</td><td>na truhlárně</td></tr>
         <tr><td>Postel</td><td>4 prkna + 1 klacek</td><td>na truhlárně</td></tr>
-        <tr><td>Pec</td><td>8 kamenů</td><td>na truhlárně</td></tr>
-        <tr><td>Železo</td><td>1 železná ruda + 1 uhlí</td><td>v peci</td></tr>
-        <tr><td>Chléb</td><td>3 obilí</td><td>v batohu</td></tr>
-        <tr><td>Motyka (dřevěná, kamenná, železná)</td><td>2 prkna / kameny / železa + 2 klacky</td><td>na truhlárně</td></tr>
-        <tr><td>Ploty ×3</td><td>2 prkna + 4 klacky</td><td>na truhlárně</td></tr>
-        <tr><td>Vlněná postel</td><td>3 vlny + 3 prkna</td><td>na truhlárně</td></tr>
-        <tr><td>Smažené vejce</td><td>1 vejce + 1 klacek</td><td>v peci</td></tr>
-        <tr><td>Buchta</td><td>3 obilí + 1 vejce + 1 mléko</td><td>v peci</td></tr>
+        <tr><td>Pečené maso, dřevěné uhlí, chléb</td><td>maso / 2 kmeny / 3 obilí</td><td>na hořícím ohništi</td></tr>
+        <tr><td>Tavicí pec</td><td>8 kamenů</td><td>na truhlárně</td></tr>
+        <tr><td>Měď, cín</td><td>ruda + uhlí</td><td>v tavicí peci</td></tr>
+        <tr><td>Bronz ×4</td><td>3 měď + 1 cín</td><td>v tavicí peci</td></tr>
+        <tr><td>Bronzová pila / pilařský kozlík</td><td>2 bronzy + klacek / 3 prkna + 4 klacky</td><td>na truhlárně</td></tr>
+        <tr><td>Řezaná prkna ×4 (×6 ocelovou pilou)</td><td>1 kmen (+ pila)</td><td>na kozlíku</td></tr>
+        <tr><td>Bronzové a ocelové nástroje</td><td>2 bronzy / oceli + 2 klacky</td><td>na truhlárně</td></tr>
+        <tr><td>Vysoká pec</td><td>10 kamenů + 2 bronzy</td><td>na truhlárně</td></tr>
+        <tr><td>Železo / ocel</td><td>železná ruda + 2 uhlí / 2 železa + uhlí</td><td>ve vysoké peci</td></tr>
       </tbody>
     </table></div>
   </section>
 
   <section id="tezba" style="--barva:var(--kamen)">
     <h2>Těžba a nástroje</h2>
-    <p>Nástroj vybírat nemusíš. Hra sama použije ten nejlepší, který máš v batohu. Dřevěný nástroj těží 2,5× rychleji než ruka, kamenný 5× a železný 8×.</p>
+    <p>Nástroj vybírat nemusíš. Hra sama použije ten nejlepší, který máš v batohu. Kamenný nástroj těží 2,5× rychleji než ruka, bronzový 5× a ocelový 8×. Nástroje poznáš podle tvaru (krumpáč, sekera, lopata, motyka) a materiál podle barvy: šedý kámen, zlatavý bronz, stříbrná ocel.</p>
     <div class="tabulka"><table>
       <thead><tr><th>Blok</th><th>Čím</th><th>Poznámka</th></tr></thead>
       <tbody>
